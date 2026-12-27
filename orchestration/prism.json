@@ -1,0 +1,188 @@
+{
+  "name": "PRISM AI · Analizar reclamo o demostración",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "nodes": [
+    {
+      "id": "f285379f-cda7-4c76-9752-d7a4f6490fac",
+      "name": "Recibir caso",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "798d488e-6ba7-4c0d-bc8d-596281ccdeaa",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "prism",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "d2371ab7-4385-4368-b67d-6772e5ce5ab0",
+      "name": "¿Es el caso guiado?",
+      "position": [
+        250,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8aaa6083-c844-443a-9d7e-bec6070fb238",
+              "leftValue": "={{ $json.body.guided === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8a275855-64c1-4ebd-8dae-96338052b8de",
+      "name": "Investigar los 23 mensajes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        -110
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://prism.example.org/api/internal/analyze",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\"guided\":true}",
+        "options": {
+          "timeout": 25000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dbce1742-9908-469b-a489-1993169a98bb",
+      "name": "Contrastar un comentario",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        110
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://prism.example.org/api/internal/analyze",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.body.text, checkId: $json.body.checkId || '', compareGemini: $json.body.compareGemini === true }) }}",
+        "options": {
+          "timeout": 25000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "0aa1c26b-944b-463b-b98d-b5aef72a5a0e",
+      "name": "Devolver análisis",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        830,
+        0
+      ],
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Recibir caso": {
+      "main": [
+        [
+          {
+            "node": "¿Es el caso guiado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Es el caso guiado?": {
+      "main": [
+        [
+          {
+            "node": "Investigar los 23 mensajes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Contrastar un comentario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Investigar los 23 mensajes": {
+      "main": [
+        [
+          {
+            "node": "Devolver análisis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrastar un comentario": {
+      "main": [
+        [
+          {
+            "node": "Devolver análisis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

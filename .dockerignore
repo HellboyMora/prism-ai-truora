@@ -1,0 +1,7 @@
+**
+!server.py
+!execution/
+execution/*
+!execution/prism_*.py
+!dist/
+!dist/**

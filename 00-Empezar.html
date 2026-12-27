@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRISM AI · Empieza aquí</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 88% 8%,#242058,transparent 56%),#0a0b19;color:#f6f6ff;font:17px/1.55 system-ui,sans-serif}
+main{max-width:990px;margin:auto;padding:clamp(24px,5vw,64px) 6%}header,footer,a{display:flex;align-items:center;gap:14px}header{letter-spacing:.1em;font-weight:700}small,footer{font-size:14px;color:#c4c5df}header small{margin-left:auto;letter-spacing:0;font-weight:400}svg{width:44px;flex:none}h1{font-size:clamp(38px,6vw,67px);line-height:1.04;letter-spacing:-.055em;margin:44px 0 18px}em{font-style:normal;color:#b9aeff}p{max-width:670px;color:#dcddf3;margin:0 0 1em}a{color:#eeeaff;text-decoration:none;padding:15px 4px;border-bottom:1px solid #3d3956;transition:color .18s}a:hover,a:focus-visible{color:#99ffed}a:after{content:"↗";margin-left:auto;font-size:22px}a small{display:block;font-weight:400}a b{color:#b2a4ff;font-variant-numeric:tabular-nums}a:first-child{background:#6041cf;border-radius:16px;padding:15px 18px;margin:30px 0 6px}a:first-child small{color:#f2efff}details{margin:20px 0}summary{cursor:pointer;color:#89e9de}details p{margin:12px 0;font-size:16px}footer{border-top:1px solid #3d3956;padding-top:20px;margin-top:32px}footer b{display:grid;place-items:center;color:#b9aeff;border:1px solid #9b8ffd;border-radius:50%;width:46px;height:46px;flex:none}strong{color:white}code{overflow-wrap:anywhere} 
+</style>
+<main>
+<header><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 3 47 45 3 45Z" fill="#917af0" stroke="#ace7fa"/><path d="M25 3 20 33 3 45Z" fill="#d6d2ff"/><path d="M20 33 47 45 3 45Z" fill="#5946b8"/></svg>PRISM AI<small>Caso ficticio · Producto</small></header>
+<h1>¿Qué problema<br><em>resolver primero?</em></h1>
+<p>Una app de reparto espera un informe antes de activar cada cuenta. Soporte recibe 20 mensajes sobre descargas y solo 3 sobre esperas. ¿Qué arreglarías primero?</p>
+<p>PRISM lee las quejas, busca qué pasó en 200 informes y propone una prueba para reducir las esperas. Puedes comprobar el costo y ver quién dará seguimiento.</p>
+<nav aria-label="Explorar la entrega">
+<a href="https://prism-production-c6b3f6d7.up.railway.app/"><span><strong>Abrir la aplicación</strong><small>Usa el código de la invitación. Pulsa Analizar el caso y luego Ver resultado final.</small></span></a>
+<a href="entrega/PRISM-Notas.pdf"><b>01</b><span>Leer las notas del reto<small>2 páginas · Qué automaticé, cómo usé IA y qué obstáculos encontré.</small></span></a>
+<a href="entrega/PRISM-Manual.pdf"><b>02</b><span>Explorar el manual ilustrado<small>17 páginas · Guía de uso, casos de prueba, herramientas e instalación.</small></span></a>
+</nav>
+<details><summary>¿Cómo lo pruebo si no tengo el código?</summary><p>Extrae todo el ZIP en una carpeta. Con Python 3.12 instalado, abre <strong>Abrir PRISM.cmd</strong> en Windows. En macOS o Linux, abre una terminal dentro de PRISM-AI y ejecuta <code>python3 server.py --offline --open</code>. Deja la ventana abierta mientras pruebas.</p><p>La copia local usa los mismos datos ficticios y reglas. Guarda los resultados en tu equipo y trabaja sin Gemini, n8n ni Supabase. Más detalles en la página 14 del manual.</p></details>
+<details><summary>¿Qué resultado debería encontrar?</summary><p>Los 20 mensajes de descarga corresponden a 4 informes. En cambio, 48 informes llegaron tarde y 45 de esas demoras quedaron sin queja. Probar un segundo proveedor podría reducir las demoras de 48 a 35 por 3.600 pesos colombianos en el ejemplo. Es una estimación que debe comprobarse con una prueba real.</p></details>
+<footer><b>ECM</b><span>Diseñado y desarrollado por <strong>Esteban Castañeda Morales</strong><br>Ingeniero de Sistemas · © 2026 · Propuesta independiente para Truora</span></footer>
+</main></html>

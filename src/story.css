@@ -1,0 +1,202 @@
+
+/* Los colores distinguen los datos observados de las simulaciones. */
+.studio{isolation:isolate;min-height:100dvh;position:relative;background:radial-gradient(ellipse at 75% 44%,#26185977,transparent 46%),linear-gradient(130deg,#090918,#0b0a21 56%,#090e26)}
+.studio header{background:#080a19a8}
+.sky,.sky svg{inset:0;width:100%;height:100%;pointer-events:none;position:absolute}
+.sky{position:fixed;z-index:-1;overflow:hidden}
+.sky circle{animation:glimmer 5s infinite alternate}
+.sky svg{animation:glide 13s ease-in-out infinite alternate;transform-origin:75% 55%}
+@keyframes glide{from{transform:scale(1.03) rotate(-3deg)}to{transform:scale(1.23) rotate(4deg)}}
+@keyframes glimmer{0%,10%{opacity:.06}100%{opacity:.8}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes slowPulse{50%{opacity:.58}}
+@keyframes floatIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes flyIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@keyframes halo{0%,100%{box-shadow:0 0 0 2px #a782ff40,0 4px 30px #654aff30}50%{box-shadow:0 0 0 6px #735af422,0 3px 36px #9572ff60}}
+@keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes listen{to{transform:scaleY(.3);opacity:.45}}
+.welcome .invitation h1{font-size:clamp(36px,4vw,64px)}
+.storyIntro{margin:20px 0 0;border-left:2px solid #90dfff;padding:0 0 0 19px}
+.storyIntro>b{color:#96e7ff;font-size:13px}
+.invitation .storyIntro p{font-size:14px;margin:6px 0}
+.studio nav button[aria-current]{background:#9081ff20;color:#dbd6ff}
+.studio .brand,.studio nav button,.studio .primary,.studio .quiet{border-radius:24px}
+.studio .primary{background:linear-gradient(110deg,#8561ff,#6942dd);box-shadow:0 7px 27px #7156ea28}
+.studio .primary:hover{background:linear-gradient(110deg,#9c83ff,#7954ef);transform:translateY(-1px)}
+.studio .status .icon{margin-left:0}
+.guideChip{padding:8px 14px;color:#c3f8ff;font-size:13px;background:#60def70e;border-radius:22px;border:1px solid #68def345;gap:7px}
+.guideChip:hover,.guideTrigger:hover{background:#71dafa24}
+.guideChip svg,.status .guideChip svg{width:16px;height:16px}
+.stageLabel{color:#90ddff}
+.trail{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.55vw,24px);margin:clamp(22px,4vh,42px) auto 10px}
+.trail button{color:#a8aecb;font-size:14px;font-weight:510;border-radius:22px}
+.trail button:hover{color:white}
+.trail i{font:600 13px Inter;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#151632;border:1px solid #575079}
+.trail span{width:clamp(25px,6vw,98px);height:1px;background:linear-gradient(90deg,#7a6baf88,#59557277)}
+.trail span.past{background:#968aff}
+.trail .past i{border-color:#9991f0;color:#b7adff}
+.trail [aria-current]{color:#fff}
+.trail [aria-current] i{background:#8762fe;color:white;border:1px solid #c7beff;animation:halo 3.4s infinite}
+.story{margin:auto}
+.chapter{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:clamp(12px,2vh,26px) 1.2%;min-height:clamp(444px,59vh,650px)}
+.chapter>*{min-width:0}
+.chapterCopy{animation:floatIn .52s ease-out}
+.chapterCopy .over{color:#aaa2ff;letter-spacing:1.5px;font-size:12px}
+.chapterCopy h1{font-size:clamp(43px,4.7vw,70px);line-height:1.055;letter-spacing:-.055em;margin:20px 0;font-weight:790}
+.chapterCopy h1 em{display:block;background-image:linear-gradient(104deg,#b798ff 8%,#9ccaff 60%,#82f6ef 97%);background-clip:text;color:transparent;padding-bottom:4px}
+.chapterCopy>p,.insight p{color:#c9cde3;line-height:1.58;max-width:50ch;text-wrap:pretty}
+.chapterCopy>p{font-size:clamp(16px,1.3vw,19px)}
+.chapterCopy strong{font-weight:620;color:#f8f7ff}
+.insight{margin:24px 0 18px;border-left:2px solid #64ead1;padding:4px 0 4px 18px}
+.insight b{display:flex;gap:8px;align-items:center;font-size:17px;color:#8aefdc}
+.insight p{margin-top:5px;font-size:15px}
+.insight .link{margin-top:8px}
+.storyLinks{display:flex;gap:12px 24px;flex-wrap:wrap}
+.story .link{font-size:14px;color:#c4bcff;min-height:30px}
+.story .link:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.illustration{animation:flyIn .68s cubic-bezier(.22,.62,.28,1)}
+.orbitView{display:grid;justify-items:center;isolation:isolate;position:relative}
+.orbit{width:min(100%,clamp(340px,49vh,530px));aspect-ratio:1;position:relative;display:grid;place-items:center}
+.orbit:before{content:"";position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(ellipse at center,#6b39e36b 20%,#5456ef48 41%,#5f43cc29 54%,transparent 70%);transform:translate(var(--dx,0),var(--dy,0));transition:transform .25s}
+.orbit svg:not(.lucide){width:100%;height:100%;position:absolute;inset:0}
+.orbit:before,.orbit>svg{pointer-events:none}
+.legendKeys{position:relative}
+.turn{transform-origin:230px 230px;animation:turn 56s linear infinite}
+.signal{fill:#d7d8ff;filter:drop-shadow(0 0 5px #b6a0ff) drop-shadow(0 0 8px #868eff);animation:slowPulse 3s infinite}
+.signal.reported{fill:#ffc599;filter:drop-shadow(0 0 7px #ff8d45)}
+.orbit g{transition:opacity .5s}
+.core{display:flex;position:relative;flex-direction:column;gap:2px;color:#cfcafa;justify-content:center;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 60% 85%,#29206399,#090b26cc);transition:box-shadow .25s}
+.core:hover{box-shadow:0 0 35px #af91ff94}
+.core strong{font:770 clamp(54px,8vh,86px)/1.02 Manrope;letter-spacing:-.06em;color:white;animation:flyIn .42s}
+.core span{font-size:clamp(13px,1.05vw,16px)}
+.core small{display:flex;align-items:center;gap:2px;font-size:12px;color:#a2e9ff;margin-top:7px}
+.core small svg{width:13px}
+.legendKeys,.lens{display:flex;align-items:center;gap:5px;justify-content:center}
+.legendKeys button,.lens button{padding:8px 14px;border-radius:24px;font-size:13px;font-weight:500;color:#cccced;border:1px solid transparent;gap:7px}
+.legendKeys button i{height:8px;width:8px;border-radius:50%;background:#c5c0ff;box-shadow:0 0 12px #beb1ff}
+.legendKeys button:last-child i{background:#ffb175;box-shadow:0 0 12px #ffad77}
+.legendKeys button[aria-pressed=true],.lens button[aria-pressed=true]{background:#897bff21;border-color:#a69bff88;color:white}
+.hint{margin:12px 0 6px;display:flex;align-items:center;gap:7px;color:#b0bbd4;font-size:12px}
+.hint svg{width:15px}
+.guideDock{display:flex;align-items:center;gap:22px;background:linear-gradient(95deg,#242143de,#191831ed 65%,#2b214fe6);border:1px solid #afa8ff3d;padding:17px 20px;border-radius:30px;margin:12px 0 25px;animation:floatIn .55s ease-out}
+.guideTrigger{display:flex;align-items:center;gap:10px;flex:none;color:#e3dcff;font-size:14px;font-weight:600;border-radius:22px;padding:5px}
+.guideTrigger img{width:33px;filter:drop-shadow(0 0 10px #876fff);animation:slowPulse 3s infinite}
+.nextLine{border-left:1px solid #b9a1ff52;flex:1;padding-left:22px;color:#dedff3;font-size:15px;line-height:1.45}
+.guideDock .primary,.guideNote .primary{width:auto;min-height:46px;padding:10px 25px;margin:0;gap:16px;animation:halo 3.8s infinite}
+.guideDock .icon{color:white}
+.compareView,.trial{width:min(100%,472px);margin:12px auto}
+.lens{border:1px solid #7b79bb6e;background:#101128;border-radius:30px;padding:5px;justify-content:stretch}
+.lens button{flex:1;justify-content:center;font-size:14px;padding:10px}
+.compareTrack{margin:30px 0}
+.compareTrack .row span{display:flex;align-items:center;gap:10px}
+.compareTrack strong,.score strong{font:760 38px/1 Manrope;color:#cec6ff}
+.compareTrack .link{font-size:12px;color:#c2bee3}
+.beamBar{height:14px;border-radius:25px;background:#7d78b72e;margin:12px 0;position:relative}
+.beamBar i{display:block;height:100%;border-radius:inherit;transition:width .8s cubic-bezier(.22,.65,.22,1);background:linear-gradient(90deg,#6956f6,#c099ff);box-shadow:0 0 22px #8564ee55;transform-origin:left;animation:progress .78s ease-out}
+.compareTrack:nth-child(2) .beamBar i,.lane:nth-child(2) .beamBar i{background:linear-gradient(90deg,#227cc9,#64f6d6);box-shadow:0 0 20px #59d6e755}
+.compareTrack:nth-child(2) strong,.score b,.lane:nth-child(2) strong{color:#87f7df}
+.lensSummary,.trial p{color:#d2d7f3;font-size:16px;line-height:1.6}
+.trial>.row{color:#bdb4ff;border-bottom:1px solid #a594fe50;padding-bottom:9px}
+.race{position:relative;margin:35px 0 52px}
+.lane{margin-top:26px}
+.lane strong{font-size:21px}
+.lane .beamBar i{animation-timing-function:linear}
+.limit{position:absolute;top:100%;transform:translateX(-50%);margin-top:6px;font-size:12px;color:#ffc395}
+.limit:before{content:"";width:1px;position:absolute;left:50%;bottom:115%;height:106px;border-left:1px dashed #ffd1af}
+.score{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between;border-top:1px solid #a594fe50;padding-top:18px;margin-top:15px}
+.score strong{display:flex;align-items:center;gap:12px;font-size:32px}
+.score small{width:100%;color:#b8b4d9}
+.studio .hero{margin:30px 0}
+.studio .hero h1{font-size:clamp(32px,3.4vw,52px);letter-spacing:-.046em}
+.studio .hero p{max-width:76ch;line-height:1.55}
+.studio .box,.studio .expansion .left{border-radius:28px;background:linear-gradient(125deg,#191834d9,#101329dc);border-color:#aaa2fa41}
+.studio main>.box{background:none;padding:8px 0;border:0}
+.studio main>.box>.over{margin-bottom:8px}
+.studio main>.box>p{color:#b4b8d6}
+.studio .decision{border-radius:8px 30px 30px 8px;border-left:2px solid #8d77ff;padding:24px;background:linear-gradient(110deg,#31265c6b,#121329ce)}
+.studio .decision h3{font-size:22px}
+.studio .decision .over{color:#87ecdf}
+.studio .decision:first-of-type .followBtn,.studio .decision .followBtn{border-radius:22px;padding:12px 18px;background:#403474;color:#fff}
+.studio .decision:nth-child(3) .followBtn{animation:halo 4s infinite}
+.studio .lab .result{background:radial-gradient(ellipse at 50% 40%,#35316c99,transparent 70%),#111229aa}
+.listening{display:flex;align-items:center;justify-content:center;gap:4px;height:64px;margin:16px 0}
+.listening i{width:4px;border-radius:6px;background:linear-gradient(#7ef6e6,#8b6fff);animation:listen 1.2s ease-in-out infinite alternate}
+.techSteps{border-left:2px solid #79e2e5;padding-left:15px}
+.techSteps b{color:#adf0ef;display:block}
+.studio footer{margin-top:25px}
+.focusRing{pointer-events:none;position:fixed;z-index:99;border-radius:22px;border:2px solid #bbadff;box-shadow:0 0 0 200vmax #030515ce,0 0 24px #a893ffb0,inset 0 0 18px #857cff30}
+dialog.guideNote{position:fixed;inset:auto;margin:0;max-width:calc(100vw - 24px);width:360px;border:1px solid #bcb9ff99;box-shadow:0 16px 50px #06061bb3;border-radius:23px;background:linear-gradient(135deg,#30255c,#151730);padding:16px 20px 18px;max-height:85dvh;animation:floatIn .2s}
+dialog.guideNote::backdrop{background:transparent;backdrop-filter:none}
+.guideNote h2{font-size:20px;margin:6px 0 7px}
+.guideNote p{font-size:14px;line-height:1.55;color:#deddf4;margin:7px 0 18px}
+.guideNote .primary{font-size:13px;padding:8px 15px;min-height:37px}
+.studio :is(.chapterCopy h1,.orbit,.insight,.guideDock,.lens,.score,.race,.lab textarea,.lab select,.lab .primary,.decision h3,.decision button,.field,.extraActions,.slider input,.tracking label,.delta){scroll-margin-top:20px}
+.studio.still *{animation:none!important;transition:none!important}
+@media(max-height:790px) and (min-width:801px){
+  .trail{margin:18px auto 4px}.chapter{padding:8px 1%;min-height:435px}
+  .guideDock{margin:10px 0;padding:13px 18px}.chapterCopy h1{font-size:clamp(40px,4.4vw,60px);margin:15px 0}
+  .insight{margin:15px 0}.studio footer{margin-top:16px}.chapterCopy>p{font-size:16px}
+}
+@media(min-width:801px) and (max-width:1040px){
+  .chapter{gap:2%}.legendKeys button{padding:8px 9px}.nextLine{font-size:14px}.guideDock{gap:12px}
+}
+@media(max-width:800px){
+  .studio header>.wrap{gap:5px}.studio nav button{padding:7px 1px}.guideChip{padding:6px 11px}
+  .trail{gap:6px;margin:17px auto}.trail span{width:auto;flex:1;max-width:48px}
+  .trail button{flex-direction:column;gap:5px;font-size:12px}
+  .trail i{width:25px;height:25px;font-size:12px}
+  .chapter{display:flex;flex-direction:column;gap:10px;align-items:stretch;padding:5px 1%;min-height:auto}
+  .chapterCopy h1{font-size:clamp(37px,8.6vw,52px);margin:10px 0;letter-spacing:-.048em}
+  .chapterCopy h1 em{display:inline}
+  .chapterCopy>p,.insight p,.nextLine,.trial p,.lensSummary{font-size:14px}
+  .insight{margin:15px 0 6px;padding-left:12px}.insight b{font-size:15px}
+  .guideDock{display:grid;grid-template-columns:1fr auto;gap:9px;padding:14px;border-radius:24px}
+  .guideDock>.row{justify-content:end}.nextLine{grid-row:1;grid-column:1/-1;padding:0;border:none}
+  .guideDock .primary{font-size:13px;padding:9px 14px;min-height:40px;gap:6px}.guideTrigger{font-size:12px;gap:7px}
+  .guideTrigger img{width:23px}.orbit{width:min(82vw,345px)}
+  .legendKeys{gap:3px}.legendKeys button{padding:6px;font-size:12px}
+  .core strong{font-size:52px}.core small{margin-top:0;font-size:11px}
+  .studio .decision{padding:16px}.studio .decision h3{font-size:19px}
+  .studio .hero{margin:20px 0}.chapterCopy .over{font-size:10px}
+  .storyLinks{gap:5px 14px}.story .link{font-size:13px}
+  .studio .hero h1{font-size:30px}
+  .studio .decision .over{letter-spacing:.9px}
+  .limit:before{height:98px}.compareTrack{margin:18px 0}.lens button{font-size:13px}
+}
+@media(max-width:385px){
+  .trail{gap:4px}.trail button{font-size:11px}.guideDock{grid-template-columns:1fr}
+  .guideDock>.row{justify-content:center}.guideDock .primary{flex:1}.guideTrigger{justify-content:center}
+  .legendKeys button{font-size:10px;gap:4px}.hint{font-size:10px}.core strong{font-size:40px}.core span{font-size:11px}
+  .welcome .invitation h1{font-size:31px}.storyIntro{padding-left:12px}.studio .brand{font-size:19px}.guideChip{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.studio *{animation:none!important;transition:none!important}}
+
+
+.chapterCopy .proofTitle{font-size:clamp(36px,4.1vw,63px);text-wrap:balance}
+.proofTitle~p+p{margin-top:12px}
+.proofTitle~.insight{margin:17px 0}
+.proofCompare .compareTrack{margin:19px 0}
+.proofCompare .beamBar{margin:8px 0;height:12px}
+.countUnit{display:flex;align-items:baseline;gap:6px;color:#bbbcd6;font-size:13px;animation:proofIn .38s ease-out}
+.proofChart .compareTrack .link{font-size:13px;color:#c8c6fc;padding:3px 0}
+.priorityNote{animation:proofIn .4s ease-out;border-top:1px solid #8888cc42;padding-top:14px}
+.priorityNote b{color:#8cebdd;display:flex;gap:7px;align-items:center;font-size:15px}
+.priorityNote p{margin:5px 0 0;color:#dbdcf3;font-size:15px;line-height:1.5}
+.proofChart:has(.lens button:first-child[aria-pressed=true]) .priorityNote b{color:#c4acff}
+.proofCompare .explainBtn{margin:14px 0 0}
+@keyframes proofIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.chapterCopy .proofTitle{font-size:clamp(32px,8vw,44px)}.proofCompare .compareTrack{margin:15px 0}}
+@media(max-width:520px){.proofChart .compareTrack .row span{font-size:14px;gap:5px}.countUnit strong{font-size:29px}.countUnit{font-size:12px}.proofChart .lens button{padding:10px 4px}.priorityNote p{font-size:14px}}
+@media(max-width:370px){.proofChart .row span svg{display:none}.proofChart .lens button{font-size:12px}.proofChart .compareTrack .row span{font-size:13px}}
+
+.proofChart{scroll-margin-top:18px}
+@media(max-width:800px) and (max-height:760px){
+ .studio:has(.guideNote) .proofChart .priorityNote{display:none}
+ .studio:has(.guideNote) .proofChart .compareTrack{margin:10px 0}
+ .studio:has(.proofChart) dialog.guideNote{padding:12px 15px}
+ .studio:has(.proofChart) dialog.guideNote h2{font-size:17px}
+ .studio:has(.proofChart) dialog.guideNote p{margin:6px 0 10px;line-height:1.42}
+}
+@media(max-width:800px) and (max-height:610px){
+ .studio:has(.guideNote) .proofChart .compareTrack .link{display:none}
+}

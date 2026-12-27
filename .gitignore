@@ -1,0 +1,17 @@
+.tmp/
+.env
+credentials.json
+token.json
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.vercel/
+.prism-local/
+Acceso privado PRISM.cmd
+Ver clave de PRISM.cmd
+.env.*
+!.env.example
+video/fuentes/
+video/*.mp3
+video/*.mp4
